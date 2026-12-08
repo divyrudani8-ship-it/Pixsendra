@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixsendra - Find your photos with a face scan</title>
+ <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <button class="brand" data-go="home"><i></i> Pixsendra</button>
+    <div class="row">
+      <button class="btn ghost sm" data-go="photographer">Photographer</button>
+      <button class="btn ghost sm" data-go="client">Find my photos</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="engineBanner" class="banner" hidden></div>
+
+  <!-- HOME -->
+  <section id="home" class="active">
+    <div class="hero">
+      <h1>Find <span class="grad-text">your photos</span><br>with a quick face scan</h1>
+      <p>Photographers upload an event once. Guests scan their face and instantly see every photo they appear in.</p>
+    </div>
+    <div class="choices">
+      <button class="choice" data-go="photographer">
+        <div class="ic">📸</div>
+        <h2>I'm a photographer</h2>
+        <p class="muted">Create an event, upload your photos, and let Pixsendra sort them by face automatically.</p>
+      </button>
+      <button class="choice" data-go="client">
+        <div class="ic">🙂</div>
+        <h2>I'm a guest / client</h2>
+        <p class="muted">Scan your face and get only the photos you are in. Download them in one tap.</p>
+      </button>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><strong>Upload</strong><div class="muted small">Photographer adds all event photos.</div></div>
+      <div class="step"><b>2</b><strong>Scan</strong><div class="muted small">Faces in every photo are detected automatically.</div></div>
+      <div class="step"><b>3</b><strong>Find</strong><div class="muted small">Guest scans their face to see their own photos.</div></div>
+      <div class="step"><b>4</b><strong>Download</strong><div class="muted small">Save single photos or everything as a zip.</div></div>
+    </div>
+  </section>
+
+  <!-- PHOTOGRAPHER: events list -->
+  <section id="photographer">
+    <h2>Your events</h2>
+    <p class="muted">Create an event (a wedding, party, shoot) and upload its photos.</p>
+    <div class="card">
+      <form id="newEvent" class="row">
+        <input type="text" id="eventName" placeholder="Event name, e.g. Priya &amp; Rahul Wedding" maxlength="100" required>
+        <button class="btn">Create event</button>
+      </form>
+    </div>
+    <div id="eventList" class="events"></div>
+  </section>
+
+  <!-- PHOTOGRAPHER: single event -->
+  <section id="eventView">
+    <button class="btn ghost sm" id="backEvents">&larr; All events</button>
+    <div class="row between" style="margin:14px 0">
+      <div>
+        <h2 id="evTitle"></h2>
+        <div class="muted small" id="evStats"></div>
+      </div>
+      <div class="row">
+        <button class="btn sm" id="previewGuest">Open guest view</button>
+        <button class="btn danger sm" id="delEvent">Delete event</button>
+      </div>
+    </div>
+    <div class="card">
+      <label class="drop" id="drop">
+        <input type="file" id="fileIn" accept="image/*" multiple hidden>
+        <div style="font-size:2rem">⬆️</div>
+        <strong>Drop photos here or click to choose</strong>
+        <div class="muted small">JPG, PNG, WEBP. Faces are scanned as each photo is added.</div>
+      </label>
+      <div id="upInfo" hidden>
+        <div class="row between" style="margin-top:12px"><span id="upText" class="small"></span><button class="btn ghost sm" id="upCancel">Stop</button></div>
+        <div class="progress"><i id="upBar"></i></div>
+      </div>
+    </div>
+    <div class="grid" id="evGrid"></div>
+  </section>
+
+  <!-- CLIENT -->
+  <section id="client">
+    <div id="pickStep">
+      <h2>Find your photos</h2>
+      <p class="muted">Choose the event you attended.</p>
+      <div id="clientEvents" class="events"></div>
+    </div>
+
+    <div id="scanStep" hidden>
+      <button class="btn ghost sm" id="backPick">&larr; Choose another event</button>
+      <h2 style="margin-top:14px" id="scanTitle"></h2>
+      <div class="scan-wrap">
+        <div>
+          <div class="cam" id="cam">
+            <video id="video" playsinline muted hidden></video>
+            <img id="selfiePrev" class="prev" alt="" hidden>
+            <div class="oval" id="oval" hidden></div>
+            <div class="ph" id="camPh">
+              <div style="font-size:2.4rem">🙂</div>
+              <div>Turn on your camera, or upload a selfie.</div>
+            </div>
+            <div class="status" id="camStatus" hidden></div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="row">
+              <button class="btn" id="startCam">Start camera</button>
+              <button class="btn" id="scanBtn" hidden>Scan my face</button>
+              <label class="btn ghost" style="display:inline-block">Upload a selfie<input type="file" id="selfieIn" accept="image/*" hidden></label>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Tips for a good scan</h3>
+            <ul class="tips muted small" style="margin:6px 0 0;padding-left:18px">
+              <li>Face the light and keep your face inside the oval.</li>
+              <li>Take off sunglasses or a cap if you can.</li>
+              <li>Look straight at the camera for a second.</li>
+            </ul>
+            <p class="muted small" style="margin-top:10px">🔒 Your face scan is processed on this device and is not uploaded anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="resultStep" hidden>
+      <div class="row between">
+        <button class="btn ghost sm" id="scanAgain">&larr; Scan again</button>
+        <div class="row">
+          <button class="btn sm" id="dlSel">Download all</button>
+        </div>
+      </div>
+      <h2 style="margin-top:14px">Photos of you</h2>
+      <div class="row" style="margin-bottom:8px">
+        <span class="stat" id="resCount"></span>
+        <span class="muted small" id="resSel"></span>
+      </div>
+      <div class="card">
+        <div class="row between small"><span>Strict</span><strong>Match strictness</strong><span>Flexible</span></div>
+        <input type="range" class="slider" id="thr" min="0.35" max="0.65" step="0.01" value="0.5">
+        <div class="muted small">Missing some photos? Move toward Flexible. Seeing other people? Move toward Strict.</div>
+      </div>
+      <div class="grid" id="resGrid"></div>
+      <p class="muted" id="resEmpty" hidden style="text-align:center;margin-top:30px">No matching photos yet. Try Flexible, or scan again with better light.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Pixsendra · Photos and face data are stored only in this browser.</footer>
+
+<div class="lb" id="lb">
+  <button class="cl" id="lbClose">&times;</button>
+  <button class="nv pv" id="lbPrev">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="nv nx" id="lbNext">&#8250;</button>
+  <div class="bar"><button class="btn sm" id="lbDl">Download</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="./script.js"></script>
+</body>
+</html>
